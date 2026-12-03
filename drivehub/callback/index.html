@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DriveHub: вход в Tesla</title></head>
+<body style="font-family:sans-serif;padding:24px">
+<h1>DriveHub</h1>
+<p id="m">Връщане към DriveHub…</p>
+<p><a id="l" href="#">Отвори DriveHub</a></p>
+<script>
+(function(){
+  var q = window.location.search || "";
+  var target = "drivehub://tesla-callback" + q;
+  document.getElementById("l").href = target;
+  if (q.indexOf("code=") === -1 && q.indexOf("error=") === -1) {
+    document.getElementById("m").textContent = "Няма код за вход в този адрес.";
+    return;
+  }
+  window.location.replace(target);
+})();
+</script>
+<noscript>Включи JavaScript или отвори DriveHub ръчно.</noscript>
+</body></html>
